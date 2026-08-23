@@ -1,0 +1,295 @@
+/*Al principio iba a poner los estilos por separado dentro de cada JSP, pero investigando y 
+viendo ejemplos de proyectos web aprendí que era mejor utilizar un archivo CSS externo. Me pareció una forma más 
+ordenada porque evita repetir código y mantiene un diseño parecido en todas las pantallas. Por eso creé estilos.css y lo enlacé a cada JSP*/
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172b4d;
+    background:
+        linear-gradient(135deg, #eaf3ff 0%, #f8fbff 50%, #dcecff 100%);
+}
+
+
+
+.encabezado {
+    padding: 25px 50px;
+    color: white;
+    background: linear-gradient(135deg, #083b78, #1769aa);
+    box-shadow: 0 3px 12px rgba(0, 55, 110, 0.25);
+}
+
+.encabezado h2 {
+    margin: 0;
+    font-size: 25px;
+}
+
+.encabezado p {
+    margin: 7px 0 0;
+    color: #d9ecff;
+}
+
+
+
+.contenedor {
+    width: min(760px, 92%);
+    margin: 45px auto;
+    padding: 35px;
+    background-color: white;
+    border-top: 6px solid #1769aa;
+    border-radius: 14px;
+    box-shadow: 0 8px 25px rgba(25, 75, 125, 0.16);
+}
+
+h1 {
+    margin-top: 0;
+    color: #0d4f91;
+}
+
+h3 {
+    color: #174d7c;
+}
+
+.descripcion {
+    color: #53677f;
+    line-height: 1.6;
+}
+
+
+
+label {
+    font-weight: bold;
+    color: #183b61;
+}
+
+input,
+select,
+textarea {
+    padding: 11px;
+    border: 1px solid #a9bfd6;
+    border-radius: 7px;
+    background-color: #fbfdff;
+    transition: 0.2s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #1976d2;
+    box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.15);
+}
+
+.nombre-tabla {
+    width: 330px;
+    max-width: 100%;
+}
+ 
+.campo {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.campo input {
+    width: 260px;
+}
+
+.campo select {
+    width: 180px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 170px;
+    margin-top: 12px;
+    font-family: Consolas, monospace;
+    font-size: 15px;
+    resize: vertical;
+}
+
+
+
+button,
+.boton,
+.volver {
+    display: inline-block;
+    padding: 11px 20px;
+    margin-top: 17px;
+    border: none;
+    border-radius: 7px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button,
+.boton {
+    color: white;
+    background: linear-gradient(135deg, #0d5ca6, #1976d2);
+}
+
+button:hover,
+.boton:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #084a88, #0d64b6);
+    box-shadow: 0 5px 12px rgba(13, 92, 166, 0.25);
+}
+
+.boton-eliminar {
+    background: linear-gradient(135deg, #c62828, #e53935);
+}
+
+.boton-eliminar:hover {
+    background: linear-gradient(135deg, #a91f1f, #cb2929);
+}
+
+.volver {
+    margin-left: 8px;
+    color: #174d7c;
+    background-color: #e4effa;
+}
+
+.volver:hover {
+    background-color: #ccdef0;
+}
+
+
+
+.mensaje,
+.correcta,
+.error,
+.ejemplo,
+.sin-tablas {
+    margin-top: 22px;
+    padding: 15px;
+    border-radius: 7px;
+}
+
+.mensaje,
+.ejemplo,
+.sin-tablas {
+    color: #174d7c;
+    background-color: #e7f1fc;
+    border-left: 5px solid #1976d2;
+}
+
+.correcta {
+    color: #155724;
+    background-color: #d8f3e2;
+    border-left: 5px solid #28a745;
+}
+
+.error {
+    color: #721c24;
+    background-color: #f9dddd;
+    border-left: 5px solid #dc3545;
+}
+
+
+
+.menu-principal {
+    width: min(1050px, 92%);
+    margin: 50px auto;
+    text-align: center;
+}
+
+.menu-principal h1 {
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.subtitulo {
+    margin-bottom: 35px;
+    color: #5c7087;
+    font-size: 17px;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.tarjeta {
+    position: relative;
+    padding: 30px 23px;
+    overflow: hidden;
+    background-color: white;
+    border: 1px solid #d4e3f3;
+    border-radius: 14px;
+    box-shadow: 0 7px 20px rgba(30, 80, 130, 0.13);
+    transition: 0.25s;
+}
+
+.tarjeta::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 7px;
+    background: linear-gradient(90deg, #0d5ca6, #28a6df);
+}
+
+.tarjeta:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(30, 80, 130, 0.22);
+}
+
+.icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    color: white;
+    background: linear-gradient(135deg, #0d5ca6, #28a6df);
+    border-radius: 50%;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.tarjeta h2 {
+    color: #124f89;
+}
+
+.tarjeta p {
+    min-height: 70px;
+    color: #61758a;
+    line-height: 1.5;
+}
+
+.pie {
+    padding: 20px;
+    color: #d8ebff;
+    background-color: #0c3d6e;
+    text-align: center;
+}
+
+
+
+@media (max-width: 800px) {
+    .tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .campo {
+        flex-direction: column;
+    }
+
+    .campo input,
+    .campo select {
+        width: 100%;
+    }
+
+    .encabezado {
+        padding: 22px;
+    }
+}
